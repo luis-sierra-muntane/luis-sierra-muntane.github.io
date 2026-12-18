@@ -62,7 +62,7 @@ const $=s=>document.querySelector(s),store='smrg-w27',days=['Monday','Tuesday','
 let key=location.hash.slice(1),brush=2,painting=false,slots=Array(160).fill('1'),saved=false
 if(!key)try{key=localStorage.getItem(store)||''}catch{}
 if(!/^[0-9a-f-]{36}$/.test(key))key=crypto.randomUUID()
-const host='https://seminar-poll-ls27.balmy-thyme-0025.chatgpt.site'
+const host='https://seminar-availability.luissierramuntane17.workers.dev'
 async function api(op){
  const res=await fetch(host+'/guest',{method:'POST',credentials:'omit',body:JSON.stringify({op,key,...(op==='vote'?{name:$('#who').value.trim(),slots:slots.join('')}:{})}),signal:AbortSignal.timeout(15000)})
  if(!res.ok)throw Error()
