@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Statistical Methodology Reading Group · Winter 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#102747;font:16px/1.5 system-ui,sans-serif}
+main{max-width:830px;margin:auto;padding:32px 16px}header{border-top:5px solid #163964;padding:18px 0;font-size:14px}h1{font:normal clamp(30px,5vw,44px)/1.12 Georgia,serif;letter-spacing:-1px;margin:12px 0}strong{color:#166856;font-size:13px;letter-spacing:1px}section{background:white;border:1px solid #dde3ec;border-radius:16px;padding:24px;margin-top:22px}
+input,button{font:inherit;color:inherit;border:1px solid #ccd6e1;border-radius:8px;padding:10px;background:white}input{display:block;width:100%;margin-top:6px}button{cursor:pointer;font-weight:600;font-size:14px}button:focus-visible{outline:3px solid #174f95}p{margin:10px 0;color:#475d75}#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0;position:sticky;top:0;background:white;padding:6px 0;z-index:1}button[aria-pressed=true]{outline:2px solid #142f54;outline-offset:2px}
+.v0{background:#edf1f6}.v1{background:#ffdfa1;color:#73420c}.v2{background:#abe2f5;color:#104869}.v3{background:#117664;color:white}
+#grid{display:grid;grid-template-columns:65px repeat(5,1fr);gap:3px;align-items:center;text-align:center;font-size:14px;user-select:none}#grid button{height:30px;border:0;border-radius:5px;padding:0;touch-action:none}#grid button:hover{box-shadow:inset 0 0 0 2px #345}small{font-size:12px}#save,#copy{background:#14375e;color:white;padding:14px 20px;margin-top:16px}#save{width:100%}#msg{font-weight:600}#fallback{color:#174f95}
+@media(max-width:580px){section{padding:14px}main{padding:14px 9px}#tools{grid-template-columns:1fr 1fr}#grid{grid-template-columns:56px repeat(5,1fr)}}
+</style>
+<main><header><b>University of Toronto</b> · Department of Statistical Sciences</header>
+<strong>WINTER 2027</strong><h1 id="title">Statistical Methodology Reading Group</h1>
+<div id="summary">One hour each week · Toronto time</div>
+<section id="intro" role="status">Loading availability…</section>
+<form hidden><section>
+<label><b>Your name</b><input id="who" required maxlength="80" autocomplete="name" placeholder="First and last name"></label>
+<p>Mark a typical week. Choose a rating, then tap or drag across half-hour blocks. Leave conflicts blank. The group will meet at the same time each week.</p>
+<div id="tools"></div><div id="grid"></div>
+<p><small>Your name and availability go to the organizer. Anyone with your private edit link can also view and change your response.</small></p>
+<button id="save">Submit availability</button><div role="status" id="msg"></div></section></form>
+<section hidden id="done"><b>Response saved</b><p>Keep this private link to update your availability on any device. Please don't forward it.</p><input readonly aria-label="Private edit link" id="link"><button id="copy">Copy private edit link</button> <button id="edit">Edit availability</button></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),store='smrg-w27',days=['Monday','Tuesday','Wednesday','Thursday','Friday'],labels=['Unavailable','Inconvenient','Available','Preferred']
+let key=location.hash.slice(1),brush=2,painting=false,slots=Array(160).fill('0'),saved=false
+if(!key)try{key=localStorage.getItem(store)||''}catch{}
+if(!/^[0-9a-f-]{36}$/.test(key))key=crypto.randomUUID()
+const host='https://seminar-poll-ls27.balmy-thyme-0025.chatgpt.site'
+async function api(op){
+ const res=await fetch(host+'/guest',{method:'POST',credentials:'omit',body:JSON.stringify({op,key,...(op==='vote'?{name:$('#who').value.trim(),slots:slots.join('')}:{})}),signal:AbortSignal.timeout(15000)})
+ if(!res.ok)throw Error()
+ const x=await res.json()
+ if(x.error)throw Error(x.error)
+ return x
+}
+function button(parent,label,fn){let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;$(parent).append(b);return b}
+function showEdit(){ $('form').hidden=false;$('#done').hidden=true;$('#save').textContent=saved?'Update availability':'Submit availability'}
+async function init(){
+ const x=await api('read')
+ if(!x.title)throw Error()
+ $('#title').textContent=x.title
+ $('#summary').textContent=x.duration+' minutes each week · '+(x.zone==='America/Toronto'?'Toronto time':x.zone)
+ if(x.closed){$('#intro').textContent='Voting has closed. Thank you!';return}
+ if(x.mine){saved=true;$('#who').value=x.mine.name;slots=x.mine.slots.split('')}
+ $('#intro').hidden=true;showEdit()
+ for(const v of [3,2,1,0]){
+ const b=button('#tools',labels[v],()=>{brush=v;for(const t of $('#tools').children)t.setAttribute('aria-pressed',String(t===b))})
+ b.className='v'+v;b.setAttribute('aria-pressed',String(v===brush))
+ }
+ const grid=$('#grid')
+ grid.append(document.createElement('span'))
+ for(const day of days){const t=document.createElement('b');t.textContent=day.slice(0,3);grid.append(t)}
+ for(let i=x.start*2;i<x.end*2;i++){
+ let time=(Math.floor(i/2)%12||12)+(i%2?':30':':00')+(i<24?' am':' pm')
+ let t=document.createElement('small');t.textContent=time;grid.append(t)
+ days.forEach((day,d)=>{
+ const k=d*32+i-12,b=button('#grid','',()=>paint(brush))
+ function paint(v){slots[k]=String(v);b.className='v'+v;b.title=day+' '+time+' · '+labels[v];b.setAttribute('aria-label',b.title);b.textContent=['','–','✓','★'][v]}
+ b.onpointerdown=e=>{painting=true;if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);paint(brush)}
+ b.onpointerenter=()=>{if(painting)paint(brush)}
+ paint(slots[k])
+ })
+ }
+}
+window.onpointerup=window.onpointercancel=window.onblur=()=>painting=false
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ if(!$('#who').value.trim()){ $('#msg').textContent='Please enter your name.';return }
+ if(slots.every(v=>v==='0')&&!confirm('Submit as unavailable all week?'))return
+ $('#save').disabled=true;$('#msg').textContent='Saving…'
+ try{
+ if(!(await api('vote')).ok)throw Error()
+ saved=true;try{localStorage.setItem(store,key)}catch{}
+ $('#link').value=location.origin+location.pathname+'#'+key
+ $('#done').hidden=false;$('form').hidden=true;$('#msg').textContent='';window.scrollTo(0,0)
+ }catch(err){$('#msg').textContent=err.message==='Voting has closed.'?err.message:'Could not confirm your response. Please try again.'}
+ finally{$('#save').disabled=false}
+}
+$('#edit').onclick=showEdit
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#link').value);$('#copy').textContent='Copied'}catch{$('#link').select()}}
+init().catch(()=>{$('#intro').textContent='The poll could not load. ';const a=document.createElement('a');a.href=host+'/reading-group.html#'+key;a.textContent='Open the form directly';$('#intro').append(a)})
+</script></html>
