@@ -5,25 +5,89 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#102747;font:16px/1.5 system-ui,sans-serif}
 main{max-width:830px;margin:auto;padding:32px 16px}header{border-top:5px solid #163964;padding:18px 0;font-size:14px}h1{font:normal clamp(30px,5vw,44px)/1.12 Georgia,serif;letter-spacing:-1px;margin:12px 0}strong{color:#166856;font-size:13px;letter-spacing:1px}section{background:white;border:1px solid #dde3ec;border-radius:16px;padding:24px;margin-top:22px}
 input,button{font:inherit;color:inherit;border:1px solid #ccd6e1;border-radius:8px;padding:10px;background:white}input{display:block;width:100%;margin-top:6px}button{cursor:pointer;font-weight:600;font-size:14px}button:focus-visible{outline:3px solid #174f95}p{margin:10px 0;color:#475d75}#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0;position:sticky;top:0;background:white;padding:6px 0;z-index:1}button[aria-pressed=true]{outline:2px solid #142f54;outline-offset:2px}
-.v0{background:#edf1f6}.v1{background:#ffdfa1;color:#73420c}.v2{background:#abe2f5;color:#104869}.v3{background:#117664;color:white}
+.v0{background:#edbdc0;color:#72222c}.v1{background:#f3f0e9;color:#514e46}.v2{background:#abe2f5;color:#104869}.v3{background:#117664;color:white}
 #grid{display:grid;grid-template-columns:65px repeat(5,1fr);gap:3px;align-items:center;text-align:center;font-size:14px;user-select:none}#grid button{height:30px;border:0;border-radius:5px;padding:0;touch-action:none}#grid button:hover{box-shadow:inset 0 0 0 2px #345}small{font-size:12px}#save,#copy{background:#14375e;color:white;padding:14px 20px;margin-top:16px}#save{width:100%}#msg{font-weight:600}#fallback{color:#174f95}
 @media(max-width:580px){section{padding:14px}main{padding:14px 9px}#tools{grid-template-columns:1fr 1fr}#grid{grid-template-columns:56px repeat(5,1fr)}}
+
+#preview{background:#20232a;color:#fff;font:14px system-ui;padding:11px 16px;text-align:center}
+#preview select{font:inherit;color:#111;background:white;padding:6px;margin:0 10px}
+body[class]{background:var(--paper);color:var(--ink);font-size:15px}
+body[class] :is(section,#tools){background:var(--paper);border:0;border-radius:0;padding:0}
+body[class] :is(input,button,#grid button){border-radius:1px}
+body[class] header{border-color:var(--accent)}
+body[class] p{color:var(--ink)}
+body[class] strong{color:var(--accent)}
+body[class] #save{background:var(--accent)}
+body[class] button[aria-pressed=true]{outline-color:var(--ink)}
+body[class] #grid{gap:2px;font-variant-numeric:tabular-nums}
+body[class] #tools{padding-block:8px}
+body[class] #tools button{border:0}
+body[class] .v0{background:var(--no);color:var(--noText,#67232b)}
+body[class] .v1{background:var(--maybe);color:var(--ink)}
+body[class] .v2{background:var(--yes);color:var(--yesText,#193d40)}
+body[class] .v3{background:var(--best);color:white}
+.journal{--paper:#fbf8ef;--ink:#292720;--accent:#813429;--no:#edc8bc;--maybe:#ebe6da;--yes:#bccfc2;--best:#255448;font-family:Georgia,serif}
+.journal main{max-width:780px}
+.journal header{text-align:center;border-top:3px double;border-bottom:1px solid;padding:10px 0;margin-bottom:26px;font-variant:small-caps;font-size:17px}
+.journal h1{font-size:clamp(36px,6vw,57px);text-wrap:balance;text-align:center}
+.journal strong,.journal #summary{display:block;text-align:center}
+.journal #summary{font-style:italic;border-bottom:1px solid;padding-bottom:22px}
+.journal #grid b{font-weight:400;font-style:italic;font-size:18px}
+.swiss{--paper:white;--ink:#121212;--accent:#b32c14;--no:#f4bdab;--maybe:#f0f0ee;--yes:#adccef;--best:#1241a5;font-family:Helvetica,Arial,sans-serif}
+.swiss main{max-width:1050px}
+.swiss header{border-width:8px;font-weight:bold}
+.swiss h1{font:700 clamp(36px,6vw,70px)/.99 Helvetica,Arial,sans-serif;letter-spacing:-.055em;max-width:15em}
+.swiss #summary{border-bottom:2px solid;padding:10px 0;font-weight:bold}
+.swiss #grid b{text-transform:uppercase;text-align:left}
+.swiss #tools button{text-align:left}
+.archive{--paper:#fff;--ink:#132e48;--accent:#143d65;--no:#e8bcc3;--maybe:#eef1f3;--yes:#a2ced0;--best:#15596b}
+.archive main{max-width:1140px;padding-top:0}
+.archive header{background:#102f51;color:white;border:0;padding:22px;margin-bottom:28px}
+.archive h1{font-size:clamp(34px,4vw,49px);letter-spacing:-.03em}
+.archive #summary{border-top:1px solid #95a6b6;padding-top:14px}
+.archive #grid b{background:#163955;color:white;padding:8px 0;font-weight:500}
+@media(min-width:890px){
+.archive main{display:grid;grid-template-columns:30% 1fr;column-gap:42px;grid-template-rows:auto auto auto 1fr}
+.archive header{grid-column:1/3}
+.archive form{grid-column:2;grid-row:2/5;border-left:1px solid #b7c6d4;padding-left:32px}
+.archive section{margin:0}
+.archive strong,.archive h1,.archive #summary{grid-column:1}
+}
+.slate{--paper:#182126;--ink:#edf1ef;--accent:#9bd7ca;--no:#75434b;--noText:#ffe8e4;--maybe:#303b41;--yes:#6387a1;--yesText:white;--best:#23796a;color-scheme:dark}
+.slate header,.slate strong,.slate #summary,.slate #grid{font-family:ui-monospace,monospace}
+.slate header{border-top:0;border-bottom:1px solid #506268;margin-bottom:22px}
+.slate h1{font:500 clamp(34px,5vw,50px)/1.1 system-ui;letter-spacing:-.045em}
+.slate input{background:#212d33;border-color:#677780}
+.slate #save{color:#12282a}
+.slate #grid button:hover{outline:1px solid white}
 </style>
-<main><header><b>University of Toronto</b> · Department of Statistical Sciences</header>
+<div hidden id="preview">Preview only · Responses disabled <select aria-label="Theme"><option value="archive">1 · Faculty</option><option value="journal">2 · Journal</option><option value="swiss">3 · Swiss</option><option value="slate">4 · Slate</option></select></div><main><header><b>University of Toronto</b> · Department of Statistical Sciences</header>
 <strong>WINTER 2027</strong><h1 id="title">Statistical Methodology Reading Group</h1>
-<div id="summary">One hour each week · Toronto time</div>
+<div id="summary">One hour each week · Eastern time</div>
 <section id="intro" role="status">Loading availability…</section>
 <form hidden><section>
 <label><b>Your name</b><input id="who" required maxlength="80" autocomplete="name" placeholder="First and last name"></label>
-<p>Mark a typical week. Choose a rating, then tap or drag across half-hour blocks. Leave conflicts blank. The group will meet at the same time each week.</p>
+<p>Mark a typical week. Choose a rating, then tap or drag across half-hour blocks. Unmarked blocks count as <b>Inconvenient</b>. Mark any firm conflicts as <b>Unavailable</b>. The group will meet at the same time each week.</p>
 <div id="tools"></div><div id="grid"></div>
-<p><small>Your name and availability go to the organizer. Anyone with your private edit link can also view and change your response.</small></p>
+<p><small>Only the organizer sees everyone’s responses. No account is required.</small></p>
 <button id="save">Submit availability</button><div role="status" id="msg"></div></section></form>
-<section hidden id="done"><b>Response saved</b><p>Keep this private link to update your availability on any device. Please don't forward it.</p><input readonly aria-label="Private edit link" id="link"><button id="copy">Copy private edit link</button> <button id="edit">Edit availability</button></section>
+<section hidden id="done"><b>Response saved</b><p>Save this link to edit your response on another device. Anyone with the link can view and change your response, so keep it private.</p><input readonly aria-label="Private edit link" id="link"><button id="copy">Copy private edit link</button> <button id="edit">Edit availability</button></section>
 </main>
 <script>
 const $=s=>document.querySelector(s),store='smrg-w27',days=['Monday','Tuesday','Wednesday','Thursday','Friday'],labels=['Unavailable','Inconvenient','Available','Preferred']
-let key=location.hash.slice(1),brush=2,painting=false,slots=Array(160).fill('0'),saved=false
+const theme=new URLSearchParams(location.search).get('theme')
+const preview=['journal','swiss','archive','slate'].includes(theme)
+if(preview){
+ document.body.className=theme
+ $('#preview').hidden=false
+ const pick=$('#preview select')
+ pick.value=theme
+ pick.onchange=()=>{document.body.className=pick.value;history.replaceState(null,'','?theme='+pick.value)}
+ $('#who').disabled=true
+ $('#who').placeholder='Sample participant'
+ $('#save').disabled=true
+}
+let key=location.hash.slice(1),brush=2,painting=false,slots=Array(160).fill('1'),saved=false
 if(!key)try{key=localStorage.getItem(store)||''}catch{}
 if(!/^[0-9a-f-]{36}$/.test(key))key=crypto.randomUUID()
 const host='https://seminar-poll-ls27.balmy-thyme-0025.chatgpt.site'
@@ -37,10 +101,11 @@ async function api(op){
 function button(parent,label,fn){let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;$(parent).append(b);return b}
 function showEdit(){ $('form').hidden=false;$('#done').hidden=true;$('#save').textContent=saved?'Update availability':'Submit availability'}
 async function init(){
- const x=await api('read')
+ const x=preview?{title:$('#title').textContent,duration:60,zone:'America/Toronto',start:9,end:17}:await api('read')
+ if(preview)['0000112233331111','1122220011111111','1133332222000011','1111000022223311','2222111111000000'].forEach((s,d)=>slots.splice(d*32+6,16,...s))
  if(!x.title)throw Error()
  $('#title').textContent=x.title
- $('#summary').textContent=x.duration+' minutes each week · '+(x.zone==='America/Toronto'?'Toronto time':x.zone)
+ $('#summary').textContent=x.duration+' minutes each week · '+(x.zone==='America/Toronto'?'Eastern time':x.zone)
  if(x.closed){$('#intro').textContent='Voting has closed. Thank you!';return}
  if(x.mine){saved=true;$('#who').value=x.mine.name;slots=x.mine.slots.split('')}
  $('#intro').hidden=true;showEdit()
@@ -56,7 +121,7 @@ async function init(){
  let t=document.createElement('small');t.textContent=time;grid.append(t)
  days.forEach((day,d)=>{
  const k=d*32+i-12,b=button('#grid','',()=>paint(brush))
- function paint(v){slots[k]=String(v);b.className='v'+v;b.title=day+' '+time+' · '+labels[v];b.setAttribute('aria-label',b.title);b.textContent=['','–','✓','★'][v]}
+ function paint(v){slots[k]=String(v);b.className='v'+v;b.title=day+' '+time+' · '+labels[v];b.setAttribute('aria-label',b.title);b.textContent=['×','','✓','◆'][v]}
  b.onpointerdown=e=>{painting=true;if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);paint(brush)}
  b.onpointerenter=()=>{if(painting)paint(brush)}
  paint(slots[k])
@@ -66,8 +131,11 @@ async function init(){
 window.onpointerup=window.onpointercancel=window.onblur=()=>painting=false
 $('form').onsubmit=async e=>{
  e.preventDefault()
+ if(preview)return
  if(!$('#who').value.trim()){ $('#msg').textContent='Please enter your name.';return }
- if(slots.every(v=>v==='0')&&!confirm('Submit as unavailable all week?'))return
+ const visible=Array.from(document.querySelectorAll('#grid button'))
+ if(visible.every(b=>b.className==='v1')&&!confirm('Submit every time as Inconvenient?'))return
+ if(visible.every(b=>b.className==='v0')&&!confirm('Submit as unavailable all week?'))return
  $('#save').disabled=true;$('#msg').textContent='Saving…'
  try{
  if(!(await api('vote')).ok)throw Error()
