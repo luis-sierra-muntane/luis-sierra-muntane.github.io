@@ -51,11 +51,11 @@ small{font-size:12px}
 <section id="intro" role="status">Loading availability…</section>
 <form hidden><section>
 <label><b>Your name</b><input id="who" required maxlength="80" autocomplete="name" placeholder="First and last name"></label>
-<p>Mark a typical week. Choose a rating, then tap or drag across half-hour blocks. Unmarked blocks count as <b>Inconvenient</b>. Mark any firm conflicts as <b>Unavailable</b>. The group will meet at the same time each week.</p>
+<p>Fill in your typical week by choosing a rating, then tapping or dragging across half-hour blocks. Unmarked blocks will count as <b>Inconvenient</b> by default, and mark any firm conflicts as <b>Unavailable</b>. The group will meet at the same time each week.</p>
 <div id="tools"></div><div id="grid"></div>
-<p><small>Only the organizer sees everyone’s responses. No account is required.</small></p>
+<p><small>Only the organizer sees everyone’s responses.</small></p>
 <button id="save">Submit availability</button><div role="status" id="msg"></div></section></form>
-<section hidden id="done"><b>Response saved</b><p>Save this link to edit your response on another device. Anyone with the link can view and change your response, so keep it private.</p><input readonly aria-label="Private edit link" id="link"><button id="copy">Copy private edit link</button> <button id="edit">Edit availability</button></section>
+<section hidden id="done"><b>Response saved</b><p>Save this link to edit your response on another device. Anyone with the link can view and change your response, so keep it private. You can also email the organizers if you lose it to express changes in your preferences.</p><input readonly aria-label="Private edit link" id="link"><button id="copy">Copy private edit link</button> <button id="edit">Edit availability</button></section>
 </main>
 <script>
 const $=s=>document.querySelector(s),store='smrg-w27',days=['Monday','Tuesday','Wednesday','Thursday','Friday'],labels=['Unavailable','Inconvenient','Available','Preferred']
